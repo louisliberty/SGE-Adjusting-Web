@@ -29,56 +29,29 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   document.addEventListener('keydown', e => { if (e.key === 'Escape') dr.classList.remove('on'); });
 })();
 
-/* ---------- Loss-type picker (homepage) ---------- */
+/* ---------- Loss-type picker (homepage) ----------
+   The buttons and panels are already in the HTML (no layout shift on load);
+   this only switches between them. */
 (() => {
-  const lt = $('#lt'), lp = $('#lpane'); if (!lt) return;
-  const L = [
-    { id: 'fire', t: 'Wildfire total loss', s: 'Home destroyed or uninhabitable', h: "When you've lost everything",
-      i: 'A total loss means a rebuild, a full contents inventory and months of living expenses, often with more than one insurer. Sheri handles all of it.',
-      li: ['Rebuild estimate for the dwelling', 'Room-by-room contents list, priced item by item', "Additional living expenses (ALE) while you're displaced", 'Mortgage company disbursements', 'Claims split between the FAIR Plan and another carrier', 'Pushing back when initial payments fall short'],
-      q: 'I ended up getting paid my limits under all categories since Sheri knew exactly what I was entitled to!', w: 'Joseph Ressa', p: 'Altadena · Eaton Fire',
-      link: 'wildfire-total-loss-claims/', cta: 'How Sheri handles total-loss claims' },
-    { id: 'smoke', t: 'Fire & smoke damage', s: 'Home standing, but not livable', h: "When the house survived, but your life didn't pause",
-      i: 'Smoke and partial fire damage are easy to undervalue. Sheri makes sure cleaning, repairs and your time away from home are properly covered.',
-      li: ['Smoke, soot and landscape damage', 'Cleaning and restoration vendors coordinated for you', 'Temporary housing while repairs happen', 'Repair scope and contractor estimates', 'Negotiating every line with your insurer'],
-      q: 'Sheri and her team took care of everything, from finding us temporary housing, working with contractors who cleaned and repaired our home, to negotiating with the insurance company',
-      w: 'Ray and Cheryl Mastrovito', p: 'Camarillo · Mountain Fire', link: '#consult', cta: 'Talk to Sheri about your claim' },
-    { id: 'water', t: 'Water damage', s: 'Burst pipe, leak or overflow', h: 'When a pipe bursts at 7 AM',
-      i: 'Water claims move fast and touch everything: floors, cabinets, walls, contents. Sheri gets emergency services in, documents the damage and gets repairs paid for.',
-      li: ['Emergency water mitigation coordinated', 'Floors, cabinets, walls and contents documented', 'Repair estimate submitted to your insurer', 'Temporary housing and added costs, like meals out', 'Payments to contractors tracked and on time'],
-      q: 'we received the money just one month later to rebuild and repair our damaged home!', w: 'Jeff & Jamie Swaner', p: 'Chatsworth · Toilet overflow', link: '#consult', cta: 'Talk to Sheri about your claim' },
-    { id: 'theft', t: 'Theft & other losses', s: 'Any insured property claim', h: 'Theft and other covered losses',
-      i: "Any first-party property claim on your homeowners policy. If you're not sure whether it's covered, that's what the free consultation is for.",
-      li: ['Stolen or damaged property documented and valued', 'Policy coverage explained in plain English', 'Claim prepared and presented for you', 'Settlement negotiated on your behalf'],
-      q: 'She patiently explained my policy and fought persistently to ensure I received everything I was rightfully owed.', w: 'Ian Richer', p: 'Altadena', link: '#consult', cta: 'Talk to Sheri about your claim' }
-  ];
-  const icon = {
-    fire: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>',
-    smoke: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15c2-2 4 2 6 0s4 2 6 0 3 1 4 0M4 10c2-2 4 2 6 0s4 2 6 0 3 1 4 0"/></svg>',
-    water: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>',
-    theft: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
-  };
-  L.forEach((x, n) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.innerHTML = `<i>${icon[x.id]}</i><span><b></b><small></small></span>`;
-    b.querySelector('b').textContent = x.t; b.querySelector('small').textContent = x.s;
-    b.addEventListener('click', () => pick(n));
-    lt.appendChild(b);
-  });
-  function pick(n) {
-    const x = L[n];
-    $$('button', lt).forEach((b, j) => b.setAttribute('aria-pressed', j === n));
-    lp.innerHTML = `<div><h3></h3><p class="intro"></p><ul>${x.li.map(() => '<li></li>').join('')}</ul><a class="btn gr"></a></div>
-      <div class="quote"><span class="pin"></span><q></q><span class="who"><b></b>Client letter</span></div>`;
-    $('h3', lp).textContent = x.h; $('.intro', lp).textContent = x.i;
-    $$('li', lp).forEach((li, j) => li.textContent = x.li[j]);
-    $('.pin', lp).textContent = x.p; $('q', lp).textContent = x.q; $('.who b', lp).textContent = x.w;
-    const a = $('.btn', lp); a.href = x.link; a.textContent = x.cta;
-    if (x.link === '#consult') a.addEventListener('click', () => preselectLoss(x.id));
-  }
-  pick(0);
+  const lt = $('#lt'); if (!lt) return;
+  const btns = $$('button[data-loss]', lt);
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.setAttribute('aria-pressed', on); });
+    $$('.lpane').forEach(p => { p.hidden = p.id !== 'lp-' + b.dataset.loss; });
+  }));
+  $$('.lpane a[href="#consult"]').forEach(a => a.addEventListener('click', () => preselectLoss(a.dataset.loss)));
 })();
+
+/* ---------- Smooth scrolling for in-page links only ----------
+   (Kept out of CSS so the browser doesn't animate scroll restoration on reload.) */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href').slice(1); if (!id) return;
+  const t = document.getElementById(id); if (!t) return;
+  e.preventDefault();
+  t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  history.pushState(null, '', '#' + id);
+});
 
 /* ---------- Client letter filter (homepage) ---------- */
 (() => {

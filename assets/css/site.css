@@ -1,6 +1,6 @@
 :root{--ink:#1E2420;--ink2:#2B332D;--olive:#86A83A;--olive2:#A9C85E;--green:#1F5A2E;--terra:#B9532E;--cream:#F7F2E8;--paper:#FCFAF5;--mute:#5F665F;--line:#E4DCCB}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
+html{overflow-x:clip}
 body{font-family:"Work Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
@@ -317,3 +317,5 @@ section[id],h2[id],#main{scroll-margin-top:96px}
 .port .bd{left:auto;right:16px;bottom:24px;z-index:1}
 @media(max-width:980px){.port{aspect-ratio:4/5;max-width:420px}}
 @media(max-width:700px){.port .bd{left:auto;right:12px;bottom:12px}}
+.port img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.lpanes{min-width:0}
