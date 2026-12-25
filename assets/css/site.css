@@ -303,3 +303,5 @@ figure.tc{margin:0 0 18px}
 .prose .letters{grid-template-columns:1fr 1fr}
 section[id],h2[id],#main{scroll-margin-top:96px}
 @media(max-width:700px){.prose .letters{grid-template-columns:1fr}}
+.lt button>span{display:flex;flex-direction:column;gap:3px;line-height:1.25}
+.lt small{display:block;line-height:1.35}
