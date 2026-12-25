@@ -1,0 +1,38 @@
+# SGE Adjusting website
+
+Static website for SGE Adjusting, LLC, a boutique public adjuster in Los Angeles. Plain HTML, CSS and JavaScript, no build step, so it runs on any web host (HostGator, Netlify, etc.).
+
+## Pages
+
+| Page | URL | Primary keyword |
+|---|---|---|
+| Homepage | `/` | public adjuster los angeles |
+| Wildfire & total loss claims | `/wildfire-total-loss-claims/` | public adjuster wildfire |
+
+More Phase 1 pages are planned in the keyword map (smoke damage, house fire, FAIR Plan, Pacific Palisades, Altadena & Pasadena, Ventura County, costs, "worth it", what a public adjuster does). Add each one to `sitemap.xml` when it goes live.
+
+## Before going live
+
+1. **Intake form**: open `assets/js/site.js` and fill in `SGE_CONFIG`:
+   - `formEndpoint`: URL that receives each submission as JSON (Formspree, Basin, a Make/Zapier webhook, or a WordPress form plugin's endpoint). Until this is set, the form runs in prototype mode and sends nothing.
+   - `bookingUrl`: Sheri's online calendar link. Strong-fit leads see a "Pick a time" button after submitting.
+   - `minLossForPriority`: loss size that counts as a strong fit (default $100,000).
+2. **Placeholders**: search the HTML for `[` and replace each: license number, office address and ZIP, years in claims, fee structure, response times, Spectrum News link, privacy policy and accessibility statement, and Sheri's photo.
+3. **Email**: move from Gmail to a branded address with the license number in the signature.
+
+## How the intake form qualifies leads
+
+Five steps: loss type → county → damage and loss size → claim status → contact details. Each submission is tagged `lead_tier`:
+
+- `fit`: wildfire or fire/smoke loss in LA or Ventura County that's a total loss, unlivable, or over the priority amount. Sees the booking button.
+- `review`: in the service area but not a clear fit (water, theft, moderate damage, already settled).
+- `small`: minor damage under $25,000. Gets a polite note and a checklist.
+- `refer`: outside LA and Ventura counties. Gets a referral message.
+
+Every visitor (except `refer`) also sees a "what to gather" checklist for their loss type. The same checklists can be used for the automatic reply email.
+
+## Compliance notes
+
+- Name, office address and license number should appear on every page (California Insurance Code §15032) and in emails.
+- Client letters are excerpts, shown with a "past results don't guarantee a particular outcome" note.
+- Have Sheri or her attorney review the fee and FAIR Plan wording, marked with `[Sheri to confirm]`.
