@@ -311,3 +311,4 @@ section[id],h2[id],#main{scroll-margin-top:96px}
 .btn.tel svg{width:18px;height:18px;flex:none}
 .hc .btn.tel{font-size:17px;padding:0 16px}
 .aside .btn.tel{width:100%}
+.lic{white-space:nowrap;font-size:13.5px;max-width:100%}
