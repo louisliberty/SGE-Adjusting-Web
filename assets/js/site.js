@@ -193,3 +193,8 @@ function preselectLoss(id) {
   }
   show(0);
 })();
+
+/* ---------- FAQ: one answer open at a time (fallback for browsers without <details name>) ---------- */
+$$('.fq details').forEach(d => d.addEventListener('toggle', () => {
+  if (d.open) $$('.fq details').forEach(o => { if (o !== d) o.open = false; });
+}));

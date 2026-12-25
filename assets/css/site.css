@@ -306,3 +306,8 @@ section[id],h2[id],#main{scroll-margin-top:96px}
 .lt button>span{display:flex;flex-direction:column;gap:3px;line-height:1.25}
 .lt small{display:block;line-height:1.35}
 .hero .k+h1{margin-top:12px}
+.btn.tel{background:var(--olive);color:var(--ink);font-size:18px;font-weight:700;letter-spacing:-.005em;gap:8px;padding:0 20px;font-variant-numeric:tabular-nums}
+.btn.tel:hover{background:var(--olive2)}
+.btn.tel svg{width:18px;height:18px;flex:none}
+.hc .btn.tel{font-size:17px;padding:0 16px}
+.aside .btn.tel{width:100%}
