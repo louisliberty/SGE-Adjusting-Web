@@ -37,7 +37,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
       i: 'A total loss means a rebuild, a full contents inventory and months of living expenses, often with more than one insurer. Sheri handles all of it.',
       li: ['Rebuild estimate for the dwelling', 'Room-by-room contents list, priced item by item', "Additional living expenses (ALE) while you're displaced", 'Mortgage company disbursements', 'Claims split between the FAIR Plan and another carrier', 'Pushing back when initial payments fall short'],
       q: 'I ended up getting paid my limits under all categories since Sheri knew exactly what I was entitled to!', w: 'Joseph Ressa', p: 'Altadena · Eaton Fire',
-      link: '/wildfire-total-loss-claims/', cta: 'How Sheri handles total-loss claims' },
+      link: 'wildfire-total-loss-claims/', cta: 'How Sheri handles total-loss claims' },
     { id: 'smoke', t: 'Fire & smoke damage', s: 'Home standing, but not livable', h: "When the house survived, but your life didn't pause",
       i: 'Smoke and partial fire damage are easy to undervalue. Sheri makes sure cleaning, repairs and your time away from home are properly covered.',
       li: ['Smoke, soot and landscape damage', 'Cleaning and restoration vendors coordinated for you', 'Temporary housing while repairs happen', 'Repair scope and contractor estimates', 'Negotiating every line with your insurer'],
