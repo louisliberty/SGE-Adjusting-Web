@@ -12,7 +12,7 @@
 const SGE_CONFIG = {
   formEndpoint: '',
   bookingUrl: '',
-  phone: '818-317-6610',
+  phone: '(818) 317-6610',
   serviceCounties: ['la', 'ventura'],
   minLossForPriority: 100000
 };
