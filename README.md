@@ -8,8 +8,9 @@ Static website for SGE Adjusting, LLC, a boutique public adjuster in Los Angeles
 |---|---|---|
 | Homepage | `/` | public adjuster los angeles |
 | Wildfire & total loss claims | `/wildfire-total-loss-claims/` | public adjuster wildfire |
+| Smoke damage claims | `/smoke-damage-claims/` | smoke damage insurance claim |
 
-More Phase 1 pages are planned in the keyword map (smoke damage, house fire, FAIR Plan, Pacific Palisades, Altadena & Pasadena, Ventura County, costs, "worth it", what a public adjuster does). Add each one to `sitemap.xml` when it goes live.
+More Phase 1 pages are planned in the keyword map (house fire, FAIR Plan, Pacific Palisades, Altadena & Pasadena, Ventura County, costs, "worth it", what a public adjuster does). Add each one to `sitemap.xml` when it goes live.
 
 ## Before going live
 
@@ -19,6 +20,10 @@ More Phase 1 pages are planned in the keyword map (smoke damage, house fire, FAI
    - `minLossForPriority`: loss size that counts as a strong fit (default $100,000).
 2. **Placeholders**: search the HTML for `[` and replace each: license number, office address and ZIP, years in claims, fee structure, response times, Spectrum News link, privacy policy and accessibility statement, and Sheri's photo.
 3. **Email**: move from Gmail to a branded address with the license number in the signature.
+
+4. **Search engines**: every page has `<meta name="robots" content="noindex">` so Google ignores the preview. Delete that line from every page at launch, or the site won't appear in search. New pages need it too until then.
+5. **Form messages**: `assets/js/site.js` has placeholders too: `[one business day]`, `[two business days]` and `[booking link to add]`.
+6. **Smoke law**: have Sheri confirm the AB 1795 section on the smoke page (effective January 1, 2027).
 
 ## How the intake form qualifies leads
 
