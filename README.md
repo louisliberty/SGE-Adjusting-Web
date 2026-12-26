@@ -17,7 +17,7 @@ Static website for SGE Adjusting, LLC, a boutique public adjuster in Los Angeles
 | FAQ | `/faq/` | none: links out to the full pages |
 | Client letters | `/client-letters/` | none: proof page |
 
-More Phase 1 pages are planned in the keyword map (Pacific Palisades, Altadena & Pasadena, Ventura County, costs, "worth it", what a public adjuster does). Claim-type pages go in `/claims/` (for example `/claims/theft/`), and their card on the hub page should link to them. When a page goes live, add it to `sitemap.xml`, the footer, and both menus on every page ("Claims we handle" dropdown and the mobile menu).
+More Phase 1 pages are planned in the keyword map (Pacific Palisades, Altadena & Pasadena, Ventura County, costs, "worth it", what a public adjuster does). Claim-type pages go in `/claims/` (for example `/claims/theft/`), and their card on the hub page should link to them. When a page goes live, add it to `sitemap.xml`, the `/sitemap/` page, the footer, and both menus on every page ("Claims we handle" dropdown and the mobile menu).
 
 ## Before going live
 
@@ -25,7 +25,7 @@ More Phase 1 pages are planned in the keyword map (Pacific Palisades, Altadena &
    - `formEndpoint`: URL that receives each submission as JSON (Formspree, Basin, a Make/Zapier webhook, or a WordPress form plugin's endpoint). Until this is set, the form runs in prototype mode and sends nothing.
    - `bookingUrl`: Sheri's online calendar link. Strong-fit leads see a "Pick a time" button after submitting.
    - `minLossForPriority`: loss size that counts as a strong fit (default $100,000).
-2. **Placeholders**: search the HTML for `[` and replace each: license number, office address and ZIP, years in claims, fee structure, response times, privacy policy and accessibility statement, and Sheri's photo.
+2. **Placeholders**: search the HTML for `[` and replace each: license number, years in claims, fee structure, response times, privacy policy and accessibility statement, and Sheri's photo.
 3. **Email**: move from Gmail to a branded address with the license number in the signature.
 
 4. **Search engines**: every page has `<meta name="robots" content="noindex">` so Google ignores the preview. Delete that line from every page at launch, or the site won't appear in search. New pages need it too until then.
@@ -53,6 +53,6 @@ Every visitor (except `refer`) also sees a "what to gather" checklist for their 
 
 ## Compliance notes
 
-- Name, office address and license number should appear on every page (California Insurance Code §15032) and in emails.
+- Every page should show her name and license number. California Insurance Code §15032 asks for a name, address or license number, so the office address was left out of the footer. Emails need the license number too (§1725.5).
 - Client letters are excerpts, shown with a "past results don't guarantee a particular outcome" note.
 - Have Sheri or her attorney review the fee and FAIR Plan wording, marked with `[Sheri to confirm]`.
