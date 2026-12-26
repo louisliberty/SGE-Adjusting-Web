@@ -18,7 +18,7 @@ More Phase 1 pages are planned in the keyword map (house fire, FAIR Plan, Pacifi
    - `formEndpoint`: URL that receives each submission as JSON (Formspree, Basin, a Make/Zapier webhook, or a WordPress form plugin's endpoint). Until this is set, the form runs in prototype mode and sends nothing.
    - `bookingUrl`: Sheri's online calendar link. Strong-fit leads see a "Pick a time" button after submitting.
    - `minLossForPriority`: loss size that counts as a strong fit (default $100,000).
-2. **Placeholders**: search the HTML for `[` and replace each: license number, office address and ZIP, years in claims, fee structure, response times, Spectrum News link, privacy policy and accessibility statement, and Sheri's photo.
+2. **Placeholders**: search the HTML for `[` and replace each: license number, office address and ZIP, years in claims, fee structure, response times, privacy policy and accessibility statement, and Sheri's photo.
 3. **Email**: move from Gmail to a branded address with the license number in the signature.
 
 4. **Search engines**: every page has `<meta name="robots" content="noindex">` so Google ignores the preview. Delete that line from every page at launch, or the site won't appear in search. New pages need it too until then.

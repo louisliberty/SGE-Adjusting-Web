@@ -44,6 +44,28 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && dd.classList.contains('on')) { set(false); btn.focus(); } });
 })();
 
+/* ---------- Spectrum News video pop-up (homepage) ----------
+   Vimeo loads only when someone presses play. Without JS the link opens Vimeo. */
+(() => {
+  const tv = $('#tv'), v = $('#vid'); if (!tv || !v || !v.showModal) return;
+  const box = $('.vf', v);
+  tv.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.title = 'Sheri Effres on Spectrum News';
+    f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = box.dataset.src;
+    box.replaceChildren(f);
+    v.showModal();
+  });
+  $('.vx', v).addEventListener('click', () => v.close());
+  v.addEventListener('click', e => { if (e.target === v) v.close(); });
+  v.addEventListener('close', () => { box.replaceChildren(); tv.focus(); });
+})();
+
 /* ---------- Loss-type picker (homepage) ----------
    The buttons and panels are already in the HTML (no layout shift on load);
    this only switches between them. */
