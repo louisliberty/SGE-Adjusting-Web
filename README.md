@@ -10,7 +10,7 @@ Static website for SGE Adjusting, LLC, a boutique public adjuster in Los Angeles
 | Wildfire & total loss claims | `/wildfire-total-loss-claims/` | public adjuster wildfire |
 | Smoke damage claims | `/smoke-damage-claims/` | smoke damage insurance claim |
 
-More Phase 1 pages are planned in the keyword map (house fire, FAIR Plan, Pacific Palisades, Altadena & Pasadena, Ventura County, costs, "worth it", what a public adjuster does). Add each one to `sitemap.xml` when it goes live.
+More Phase 1 pages are planned in the keyword map (house fire, FAIR Plan, Pacific Palisades, Altadena & Pasadena, Ventura County, costs, "worth it", what a public adjuster does). When a page goes live, add it to `sitemap.xml`, the footer, and both menus on every page ("Claims we handle" dropdown and the mobile menu).
 
 ## Before going live
 

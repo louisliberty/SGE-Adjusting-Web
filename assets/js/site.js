@@ -29,6 +29,21 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   document.addEventListener('keydown', e => { if (e.key === 'Escape') dr.classList.remove('on'); });
 })();
 
+/* ---------- "Claims we handle" menu: opens on hover, tap, click or keyboard ---------- */
+(() => {
+  const dd = $('#dd'); if (!dd) return;
+  const btn = $('button', dd);
+  const set = on => { dd.classList.toggle('on', on); btn.setAttribute('aria-expanded', on); };
+  let mouse = false;
+  dd.addEventListener('pointerenter', e => { mouse = e.pointerType === 'mouse'; if (mouse) set(true); });
+  dd.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { mouse = false; set(false); } });
+  btn.addEventListener('click', e => set(mouse && e.detail ? true : !dd.classList.contains('on')));
+  dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget) && !mouse) set(false); });
+  dd.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && dd.classList.contains('on')) { set(false); btn.focus(); } });
+})();
+
 /* ---------- Loss-type picker (homepage) ----------
    The buttons and panels are already in the HTML (no layout shift on load);
    this only switches between them. */
@@ -60,6 +75,7 @@ document.addEventListener('click', e => {
     const t = b.dataset.t;
     $$('button', tf).forEach(x => x.setAttribute('aria-pressed', x === b));
     $$('#tg .tc').forEach(c => { c.hidden = !(t === 'all' || c.dataset.t === t); });
+    $('#tmore').hidden = t !== 'smoke';
   }));
 })();
 
