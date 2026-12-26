@@ -447,4 +447,4 @@ section[id],h2[id],#main{scroll-margin-top:96px}
 .ftg{grid-template-columns:1.7fr 1fr 1fr;gap:32px 56px}
 footer{padding-bottom:36px}
 @media(max-width:900px){.ftg{grid-template-columns:1fr 1fr;gap:30px 24px}.ftg .fl{grid-column:1/-1}}
-{footer{padding-bottom:96px}}
+@media(max-width:700px){footer{padding-bottom:96px}}
