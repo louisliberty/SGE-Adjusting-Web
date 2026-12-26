@@ -32,12 +32,16 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 /* ---------- "Claims we handle" menu: opens on hover, tap, click or keyboard ---------- */
 (() => {
   const dd = $('#dd'); if (!dd) return;
-  const btn = $('button', dd);
+  const btn = $('button', dd), top = $('a.top', dd);
   const set = on => { dd.classList.toggle('on', on); btn.setAttribute('aria-expanded', on); };
   let mouse = false;
   dd.addEventListener('pointerenter', e => { mouse = e.pointerType === 'mouse'; if (mouse) set(true); });
   dd.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { mouse = false; set(false); } });
   btn.addEventListener('click', e => set(mouse && e.detail ? true : !dd.classList.contains('on')));
+  // Touch: first tap on the menu name opens the list, second tap goes to /claims/
+  let touch = false;
+  top.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; });
+  top.addEventListener('click', e => { if (touch && !dd.classList.contains('on')) { e.preventDefault(); e.stopPropagation(); set(true); } touch = false; });
   dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget) && !mouse) set(false); });
   dd.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
   document.addEventListener('click', e => { if (!dd.contains(e.target)) set(false); });
@@ -47,9 +51,10 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 /* ---------- Spectrum News video pop-up (homepage) ----------
    Vimeo loads only when someone presses play. Without JS the link opens Vimeo. */
 (() => {
-  const tv = $('#tv'), v = $('#vid'); if (!tv || !v || !v.showModal) return;
+  const v = $('#vid'); if (!v || !v.showModal) return;
+  const link = $('.press .tv');
   const box = $('.vf', v);
-  tv.addEventListener('click', e => {
+  $$('.js-vid').forEach(a => a.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     const f = document.createElement('iframe');
@@ -60,10 +65,10 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
     f.src = box.dataset.src;
     box.replaceChildren(f);
     v.showModal();
-  });
+  }));
   $('.vx', v).addEventListener('click', () => v.close());
   v.addEventListener('click', e => { if (e.target === v) v.close(); });
-  v.addEventListener('close', () => { box.replaceChildren(); tv.focus(); });
+  v.addEventListener('close', () => { box.replaceChildren(); link.focus(); });
 })();
 
 /* ---------- Loss-type picker (homepage) ----------
@@ -76,8 +81,8 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
     btns.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.setAttribute('aria-pressed', on); });
     $$('.lpane').forEach(p => { p.hidden = p.id !== 'lp-' + b.dataset.loss; });
   }));
-  $$('.lpane a[href="#consult"]').forEach(a => a.addEventListener('click', () => preselectLoss(a.dataset.loss)));
 })();
+$$('a[href="#consult"][data-loss]').forEach(a => a.addEventListener('click', () => preselectLoss(a.dataset.loss)));
 
 /* ---------- Smooth scrolling for in-page links only ----------
    (Kept out of CSS so the browser doesn't animate scroll restoration on reload.) */
