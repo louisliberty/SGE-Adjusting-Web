@@ -25,18 +25,20 @@ More Phase 1 pages are planned in the keyword map (Pacific Palisades, Altadena &
    - `formEndpoint`: URL that receives each submission as JSON (Formspree, Basin, a Make/Zapier webhook, or a WordPress form plugin's endpoint). Until this is set, the form runs in prototype mode and sends nothing.
    - `bookingUrl`: Sheri's online calendar link. Strong-fit leads see a "Pick a time" button after submitting.
    - `minLossForPriority`: loss size that counts as a strong fit (default $100,000).
-2. **Placeholders**: search the HTML for `[` and replace each: license number, years in claims, fee structure, response times, privacy policy and accessibility statement, and Sheri's photo.
+2. **Placeholders**: search the HTML for `[` and replace each: license number, years in claims, fee structure, response times, and Sheri's photo.
 3. **Email**: move from Gmail to a branded address with the license number in the signature.
 
 4. **Search engines**: every page has `<meta name="robots" content="noindex">` so Google ignores the preview. Delete that line from every page at launch, or the site won't appear in search. New pages need it too until then.
 5. **Form messages**: `assets/js/site.js` has placeholders too: `[one business day]`, `[two business days]` and `[booking link to add]`.
 6. **Smoke law**: have Sheri confirm the AB 1795 section on the smoke page (effective January 1, 2027), the insurer deadlines on the house fire page, the depreciation calculator and its note on the house fire page, and the coverage wording on the FAIR Plan and water pages. Recheck the FAIR Plan phone numbers and $3 million limit at launch and once a year.
 
-7. **HostGator**: upload everything, including the hidden `.htaccess` file (www and HTTPS redirects, 404 page, caching). Test on the temporary address first, and make sure the SSL certificate is active before pointing the domain. Keep `noindex` on `404.html` for good. Once there is an accessibility page, turn on its redirect in `.htaccess`.
+7. **HostGator**: upload everything, including the hidden `.htaccess` file (www and HTTPS redirects, 404 page, caching). Test on the temporary address first, and make sure the SSL certificate is active before pointing the domain. Keep `noindex` on `404.html` for good.
 8. **Business details for Google**: the homepage JSON-LD leaves out the street address and ZIP until they are known. Add `streetAddress` and `postalCode` back, plus her license number and verified profile links (`sameAs`).
 9. **Link previews**: the share image is `assets/img/social-preview.jpg`. It uses the live domain, so it only appears once the site is on www.sgeadjusting.com.
 
 10. **About page**: have Sheri approve her background story (teaching, fashion design, own business, inventory specialist, SGE opened in 2019). It came from public profiles, and the page no longer carries a reminder.
+
+11. **Privacy policy** (`/privacy/`): fill in the effective date, form service name and how long requests are kept, and have Sheri's attorney review it. It says the site has no cookies or trackers, so update it before adding Google Analytics, ads, a chat widget or an embedded calendar.
 
 **When you edit `site.css` or `site.js`**, raise the `?v=` number after both file names on every page, including `404.html`. Otherwise returning visitors may see new pages with old styles.
 

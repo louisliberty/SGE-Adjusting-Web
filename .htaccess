@@ -23,7 +23,7 @@ RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301]
 
 # The old Wix site had /accessibility-statement. Once the new accessibility
 # page exists, set its address here and remove the # from the next line.
-# RedirectMatch 301 ^/accessibility-statement/?$ /accessibility/
+RedirectMatch 301 ^/accessibility-statement/?$ /accessibility/
 
 <IfModule mod_mime.c>
 AddType font/woff2 .woff2
