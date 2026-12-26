@@ -71,6 +71,33 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   v.addEventListener('close', () => { box.replaceChildren(); link.focus(); });
 })();
 
+/* ---------- Held-back depreciation calculator (house fire page) ----------
+   Runs only in the visitor's browser. Nothing is stored or sent. */
+(() => {
+  const c = $('#calc'); if (!c) return;
+  const ids = ['#c-rc', '#c-dep', '#c-ded'], inp = ids.map(i => $(i, c)), err = $('#c-err', c), res = $('#c-res', c);
+  const num = v => { const t = v.replace(/[$,\s]/g, ''); return t === '' ? 0 : /^\d*\.?\d*$/.test(t) && t !== '.' ? Number(t) : NaN; };
+  const usd = n => '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
+  const calc = () => {
+    const [rc, dep, ded] = inp.map(i => num(i.value));
+    let msg = '';
+    if ([rc, dep, ded].some(Number.isNaN)) msg = 'Please use numbers only, such as 12,000.';
+    else if (dep > rc) msg = "Depreciation can't be more than the replacement cost. Check the two figures.";
+    err.textContent = msg; res.classList.toggle('off', !!msg);
+    const r = n => Math.round(n * 100) / 100;
+    const total = msg ? 0 : r(Math.max(0, rc - ded)), first = msg ? 0 : r(Math.max(0, rc - dep - ded));
+    $('#c-first', c).textContent = msg ? '–' : usd(first);
+    $('#c-hold', c).textContent = msg ? '–' : usd(r(total - first));
+    $('#c-tot', c).textContent = msg ? '–' : usd(total);
+  };
+  inp.forEach(i => {
+    i.addEventListener('input', calc);
+    i.addEventListener('focus', () => i.select());
+    i.addEventListener('blur', () => { const n = num(i.value); if (i.value.trim() && !Number.isNaN(n)) i.value = n.toLocaleString('en-US', { maximumFractionDigits: 2 }); });
+  });
+  calc();
+})();
+
 /* ---------- Links that open the form with a loss type already picked ---------- */
 $$('a[href="#consult"][data-loss]').forEach(a => a.addEventListener('click', () => preselectLoss(a.dataset.loss)));
 

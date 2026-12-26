@@ -377,3 +377,27 @@ section[id],h2[id],#main{scroll-margin-top:96px}
 .inner .alt{margin-top:10px;font-size:15.5px}
 .lead-in{padding-top:44px}
 @media(max-width:700px){.inner .wrap{padding-top:16px;padding-bottom:22px}.inner h1{font-size:31px}.inner .lead{font-size:16px}.lead-in{padding-top:32px}.home .wrap{padding-top:22px;padding-bottom:40px}.home h1{font-size:36px}}
+
+/* ===== Held-back depreciation calculator ===== */
+.calc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;margin:24px 0;box-shadow:0 14px 36px rgba(30,36,32,.06)}
+.prose .calc h3{font-family:Fraunces,Georgia,serif;font-size:25px;line-height:1.15;margin:0 0 4px}
+.prose .calc .cl{color:var(--mute);font-size:15.5px;margin-bottom:18px}
+.cfs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cf{display:flex;flex-direction:column}
+.cf label{font-weight:600;font-size:15px;margin-bottom:5px}
+.cin{display:flex;align-items:center;border:1.5px solid #CFC6B2;border-radius:8px;background:var(--paper);padding-left:12px}
+.cin:focus-within{border-color:var(--green);outline:3px solid rgba(134,168,58,.35)}
+.cin span{color:var(--mute);font-weight:600}
+.cin input{width:100%;min-width:0;height:48px;border:0;background:none;outline:0;padding:0 10px 0 6px;font-size:18px;font-weight:600;color:var(--ink)}
+.cf small{font-size:13px;line-height:1.4;color:var(--mute);margin-top:5px}
+.prose .cerr{color:#A33A1B;font-weight:600;font-size:15px;margin:12px 0 0}.cerr:empty{display:none}
+.cres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.cres div{background:var(--cream);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.cres dt{font-size:14px;line-height:1.35;color:#454C45}
+.cres dd{font-family:Fraunces,Georgia,serif;font-size:27px;font-weight:600;line-height:1.1;overflow-wrap:anywhere}
+.cres .hold{background:var(--green)}.cres .hold dt{color:#DDE8D9}.cres .hold dd{color:#fff}
+.cres.off{opacity:.5}
+.prose .calc .cn{font-size:13.5px;line-height:1.5;color:var(--mute);margin-bottom:12px}
+.prose .calc .ca{margin:0;padding-top:14px;border-top:1px solid var(--line)}
+.calc .ca a{color:var(--green);font-weight:600}
+@media(max-width:700px){.calc{padding:20px}.cfs,.cres{grid-template-columns:1fr}.cres div{flex-direction:row;align-items:center}.cres dd{font-size:23px;overflow-wrap:normal}}

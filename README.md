@@ -28,7 +28,7 @@ More Phase 1 pages are planned in the keyword map (Pacific Palisades, Altadena &
 
 4. **Search engines**: every page has `<meta name="robots" content="noindex">` so Google ignores the preview. Delete that line from every page at launch, or the site won't appear in search. New pages need it too until then.
 5. **Form messages**: `assets/js/site.js` has placeholders too: `[one business day]`, `[two business days]` and `[booking link to add]`.
-6. **Smoke law**: have Sheri confirm the AB 1795 section on the smoke page (effective January 1, 2027), the insurer deadlines on the house fire page, and the coverage wording on the FAIR Plan and water pages. Recheck the FAIR Plan phone numbers and $3 million limit at launch and once a year.
+6. **Smoke law**: have Sheri confirm the AB 1795 section on the smoke page (effective January 1, 2027), the insurer deadlines on the house fire page, the depreciation calculator and its note on the house fire page, and the coverage wording on the FAIR Plan and water pages. Recheck the FAIR Plan phone numbers and $3 million limit at launch and once a year.
 
 ## How the intake form qualifies leads
 
