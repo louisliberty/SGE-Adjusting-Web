@@ -36,6 +36,8 @@ More Phase 1 pages are planned in the keyword map (Pacific Palisades, Altadena &
 8. **Business details for Google**: the homepage JSON-LD leaves out the street address and ZIP until they are known. Add `streetAddress` and `postalCode` back, plus her license number and verified profile links (`sameAs`).
 9. **Link previews**: the share image is `assets/img/social-preview.jpg`. It uses the live domain, so it only appears once the site is on www.sgeadjusting.com.
 
+10. **About page**: have Sheri approve her background story (teaching, fashion design, own business, inventory specialist, SGE opened in 2019). It came from public profiles, and the page no longer carries a reminder.
+
 **When you edit `site.css` or `site.js`**, raise the `?v=` number after both file names on every page, including `404.html`. Otherwise returning visitors may see new pages with old styles.
 
 ## How the intake form qualifies leads
