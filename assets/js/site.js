@@ -171,7 +171,7 @@ function preselectLoss(id) {
     for (const el of $$('input[required]:not([type=radio]), select[required]', s)) {
       const v = el.type === 'checkbox' ? el.checked : el.value.trim();
       const ok = el.type === 'tel' ? el.value.replace(/\D/g, '').length >= 10
-        : el.type === 'email' ? (!el.value || /^\S+@\S+\.\S+$/.test(el.value.trim()))
+        : el.type === 'email' ? ((!el.required && !el.value.trim()) || /^\S+@\S+\.\S+$/.test(el.value.trim()))
         : !!v;
       if (!ok) { err.textContent = el.dataset.err || 'Please fill in the highlighted field.'; el.focus(); return false; }
     }

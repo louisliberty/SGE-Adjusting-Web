@@ -56,5 +56,5 @@ Every visitor (except `refer`) also sees a "what to gather" checklist for their 
 ## Compliance notes
 
 - Every page should show her name and license number. California Insurance Code §15032 asks for a name, address or license number, so the office address was left out of the footer. Emails need the license number too (§1725.5).
-- Client letters are excerpts, shown with a "past results don't guarantee a particular outcome" note.
+- Client letters are excerpts. Every page that shows them has the line "Every claim is different. Past results don't guarantee an outcome." under them. Keep it there: the footer no longer repeats it.
 - Have Sheri or her attorney review the fee and FAIR Plan wording, marked with `[Sheri to confirm]`.

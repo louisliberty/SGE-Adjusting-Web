@@ -442,3 +442,9 @@ section[id],h2[id],#main{scroll-margin-top:96px}
 .doc a{color:var(--green);text-decoration:underline;overflow-wrap:anywhere}
 .ppl{font-size:14px;margin:8px 0 0}.ppl a{color:var(--green);text-decoration:underline}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== Footer: brand, then two short link groups ===== */
+.ftg{grid-template-columns:1.7fr 1fr 1fr;gap:32px 56px}
+footer{padding-bottom:36px}
+@media(max-width:900px){.ftg{grid-template-columns:1fr 1fr;gap:30px 24px}.ftg .fl{grid-column:1/-1}}
+{footer{padding-bottom:96px}}
