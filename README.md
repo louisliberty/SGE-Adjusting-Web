@@ -10,8 +10,9 @@ Static website for SGE Adjusting, LLC, a boutique public adjuster in Los Angeles
 | Claims hub (parent of the claim pages) | `/claims/` | none: helps visitors choose a claim type |
 | Wildfire & total loss claims | `/claims/wildfire-total-loss/` | public adjuster wildfire |
 | Smoke damage claims | `/claims/smoke-damage/` | smoke damage insurance claim |
+| House fire claims | `/claims/house-fire/` | fire damage public adjuster |
 
-More Phase 1 pages are planned in the keyword map (house fire, FAIR Plan, Pacific Palisades, Altadena & Pasadena, Ventura County, costs, "worth it", what a public adjuster does). Claim-type pages go in `/claims/` (for example `/claims/house-fire/`), and their card on the hub page should link to them. When a page goes live, add it to `sitemap.xml`, the footer, and both menus on every page ("Claims we handle" dropdown and the mobile menu).
+More Phase 1 pages are planned in the keyword map (FAIR Plan, Pacific Palisades, Altadena & Pasadena, Ventura County, costs, "worth it", what a public adjuster does). Claim-type pages go in `/claims/` (for example `/claims/water-damage/`), and their card on the hub page should link to them. When a page goes live, add it to `sitemap.xml`, the footer, and both menus on every page ("Claims we handle" dropdown and the mobile menu).
 
 ## Before going live
 
@@ -24,7 +25,7 @@ More Phase 1 pages are planned in the keyword map (house fire, FAIR Plan, Pacifi
 
 4. **Search engines**: every page has `<meta name="robots" content="noindex">` so Google ignores the preview. Delete that line from every page at launch, or the site won't appear in search. New pages need it too until then.
 5. **Form messages**: `assets/js/site.js` has placeholders too: `[one business day]`, `[two business days]` and `[booking link to add]`.
-6. **Smoke law**: have Sheri confirm the AB 1795 section on the smoke page (effective January 1, 2027).
+6. **Smoke law**: have Sheri confirm the AB 1795 section on the smoke page (effective January 1, 2027), and the insurer deadlines on the house fire page.
 
 ## How the intake form qualifies leads
 
