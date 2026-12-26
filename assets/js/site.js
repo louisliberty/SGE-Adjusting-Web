@@ -22,11 +22,21 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 /* ---------- Mobile menu ---------- */
 (() => {
-  const dr = $('#drawer'); if (!dr) return;
-  $('#burger').addEventListener('click', () => { dr.classList.add('on'); $('#dx').focus(); });
-  $('#dx').addEventListener('click', () => dr.classList.remove('on'));
-  dr.addEventListener('click', e => { if (e.target === dr || e.target.tagName === 'A') dr.classList.remove('on'); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') dr.classList.remove('on'); });
+  const dr = $('#drawer'), bg = $('#burger'); if (!dr || !bg) return;
+  const open = () => { dr.classList.add('on'); bg.setAttribute('aria-expanded', 'true'); $('#dx').focus(); };
+  const close = back => { if (!dr.classList.contains('on')) return; dr.classList.remove('on'); bg.setAttribute('aria-expanded', 'false'); if (back) bg.focus(); };
+  bg.addEventListener('click', open);
+  $('#dx').addEventListener('click', () => close(true));
+  dr.addEventListener('click', e => { if (e.target === dr) close(true); else if (e.target.closest('a')) close(false); });
+  document.addEventListener('keydown', e => {
+    if (!dr.classList.contains('on')) return;
+    if (e.key === 'Escape') close(true);
+    if (e.key === 'Tab') { // keep focus inside the open menu
+      const f = $$('a,button', dr), a = document.activeElement;
+      if (e.shiftKey && (a === f[0] || !dr.contains(a))) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && (a === f[f.length - 1] || !dr.contains(a))) { e.preventDefault(); f[0].focus(); }
+    }
+  });
 })();
 
 /* ---------- "Claims we handle" menu: opens on hover, tap, click or keyboard ---------- */

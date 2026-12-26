@@ -30,6 +30,10 @@ More Phase 1 pages are planned in the keyword map (Pacific Palisades, Altadena &
 5. **Form messages**: `assets/js/site.js` has placeholders too: `[one business day]`, `[two business days]` and `[booking link to add]`.
 6. **Smoke law**: have Sheri confirm the AB 1795 section on the smoke page (effective January 1, 2027), the insurer deadlines on the house fire page, the depreciation calculator and its note on the house fire page, and the coverage wording on the FAIR Plan and water pages. Recheck the FAIR Plan phone numbers and $3 million limit at launch and once a year.
 
+7. **HostGator**: upload everything, including the hidden `.htaccess` file (www and HTTPS redirects, 404 page, caching). Test on the temporary address first, and make sure the SSL certificate is active before pointing the domain. Keep `noindex` on `404.html` for good. Once there is an accessibility page, turn on its redirect in `.htaccess`.
+8. **Business details for Google**: the homepage JSON-LD leaves out the street address and ZIP until they are known. Add `streetAddress` and `postalCode` back, plus her license number and verified profile links (`sameAs`).
+9. **Link previews**: the share image is `assets/img/social-preview.jpg`. It uses the live domain, so it only appears once the site is on www.sgeadjusting.com.
+
 ## How the intake form qualifies leads
 
 Five steps: loss type → county → damage and loss size → claim status → contact details. Each submission is tagged `lead_tier`:

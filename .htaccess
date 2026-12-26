@@ -1,0 +1,52 @@
+# SGE Adjusting: rules for HostGator (Apache). GitHub Pages ignores this file.
+# If the site moves into WordPress instead, merge these with WordPress's own .htaccess.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# One address for every page: https://www.sgeadjusting.com/...
+# Turn this on only once the SSL certificate is active on HostGator.
+# Limited to her domain, so HostGator's temporary test address still works.
+RewriteCond %{HTTP_HOST} ^(www\.)?sgeadjusting\.com$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^ https://www.sgeadjusting.com%{REQUEST_URI} [L,R=301,NE]
+
+# /index.html and /folder/index.html go to the clean address
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301]
+</IfModule>
+
+# The old Wix site had /accessibility-statement. Once the new accessibility
+# page exists, set its address here and remove the # from the next line.
+# RedirectMatch 301 ^/accessibility-statement/?$ /accessibility/
+
+<IfModule mod_mime.c>
+AddType font/woff2 .woff2
+AddType image/webp .webp
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+# CSS and JS keep the same file names when edited, so they are kept only a day
+ExpiresByType text/css "access plus 1 day"
+ExpiresByType application/javascript "access plus 1 day"
+ExpiresByType text/javascript "access plus 1 day"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json application/xml text/xml image/svg+xml
+</IfModule>
+
+<FilesMatch "^(README\.md|\.git.*)$">
+Require all denied
+</FilesMatch>
