@@ -327,7 +327,6 @@ section[id],h2[id],#main{scroll-margin-top:96px}
 .home .wrap>div:first-child{padding-top:26px}
 .home h1{font-size:clamp(44px,4.9vw,68px)}
 .home .intake{padding:26px}
-.reass{text-align:center;font-size:14px;color:#454C45;margin-top:14px}
 #consult{scroll-margin-top:104px}
 .intake.ping{animation:ping 1.2s ease-out}
 @keyframes ping{0%,60%{box-shadow:0 0 0 4px var(--olive),0 20px 50px rgba(30,36,32,.08)}100%{box-shadow:0 0 0 4px transparent,0 20px 50px rgba(30,36,32,.08)}}
