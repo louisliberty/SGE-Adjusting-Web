@@ -52,7 +52,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
    Vimeo loads only when someone presses play. Without JS the link opens Vimeo. */
 (() => {
   const v = $('#vid'); if (!v || !v.showModal) return;
-  const link = $('.press .tv');
+  const link = $('.js-vid.tv');
   const box = $('.vf', v);
   $$('.js-vid').forEach(a => a.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -71,17 +71,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   v.addEventListener('close', () => { box.replaceChildren(); link.focus(); });
 })();
 
-/* ---------- Loss-type picker (homepage) ----------
-   The buttons and panels are already in the HTML (no layout shift on load);
-   this only switches between them. */
-(() => {
-  const lt = $('#lt'); if (!lt) return;
-  const btns = $$('button[data-loss]', lt);
-  btns.forEach(b => b.addEventListener('click', () => {
-    btns.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.setAttribute('aria-pressed', on); });
-    $$('.lpane').forEach(p => { p.hidden = p.id !== 'lp-' + b.dataset.loss; });
-  }));
-})();
+/* ---------- Links that open the form with a loss type already picked ---------- */
 $$('a[href="#consult"][data-loss]').forEach(a => a.addEventListener('click', () => preselectLoss(a.dataset.loss)));
 
 /* ---------- Smooth scrolling for in-page links only ----------
@@ -92,17 +82,21 @@ document.addEventListener('click', e => {
   const t = document.getElementById(id); if (!t) return;
   e.preventDefault();
   t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  if (id === 'consult') { // show where the form is, since it may already be on screen
+    const box = t.querySelector('.intake');
+    if (box) { box.classList.remove('ping'); void box.offsetWidth; box.classList.add('ping'); }
+  }
   history.pushState(null, '', '#' + id);
 });
 
-/* ---------- Client letter filter (homepage) ---------- */
+/* ---------- Client letter filter (client letters page) ---------- */
 (() => {
   const tf = $('#tf'); if (!tf) return;
   $$('button', tf).forEach(b => b.addEventListener('click', () => {
     const t = b.dataset.t;
     $$('button', tf).forEach(x => x.setAttribute('aria-pressed', x === b));
-    $$('#tg .tc').forEach(c => { c.hidden = !(t === 'all' || c.dataset.t === t); });
-    $('#tmore').hidden = t !== 'smoke';
+    $$('#tg .tc').forEach(c => { c.hidden = !(t === 'all' || c.dataset.t.split(' ').includes(t)); });
+    $$('.tmore').forEach(m => { m.hidden = m.dataset.for !== t; });
   }));
 })();
 
@@ -207,6 +201,8 @@ function preselectLoss(id) {
     form.hidden = true; $('.top', form.parentElement).hidden = true; $('.bar', form.parentElement).hidden = true;
     res.classList.add('on'); res.focus();
   }
+  // First question: a tap or click on an answer moves straight on (arrow keys only select)
+  $$('input', steps[0]).forEach(r => r.addEventListener('click', e => { if (e.detail) setTimeout(() => { if (cur === 0) next.click(); }, 220); }));
   show(0);
 })();
 
