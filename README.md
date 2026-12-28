@@ -57,4 +57,25 @@ Every visitor (except `refer`) also sees a "what to gather" checklist for their 
 
 - Every page should show her name and license number. California Insurance Code §15032 asks for a name, address or license number, so the office address was left out of the footer. Emails need the license number too (§1725.5).
 - Client letters are excerpts. Every page that shows them has the line "Every claim is different. Past results don't guarantee an outcome." under them. Keep it there: the footer no longer repeats it.
-- Have Sheri or her attorney review the fee and FAIR Plan wording, marked with `[Sheri to confirm]`.
+- Have Sheri or her attorney review the wording still marked `[Sheri to confirm]`.
+- These FAQ answers no longer carry a note on the page, but Sheri still needs to approve them before launch:
+  - `claims/california-fair-plan/index.html`: "Does the FAIR Plan pay for smoke damage?"
+  - `claims/house-fire/index.html`: "Does insurance cover water damage from putting out the fire?"
+  - `claims/house-fire/index.html`: "Is it too late if I've already accepted a payment?"
+  - `claims/smoke-damage/index.html`: "Is smoke damage covered by homeowners insurance?"
+  - `claims/smoke-damage/index.html`: "Who pays for smoke testing?"
+  - `claims/smoke-damage/index.html`: "Is it too late to get help with a Palisades or Eaton smoke claim?"
+  - `claims/water-damage/index.html`: "Does homeowners insurance cover water damage?"
+  - `claims/water-damage/index.html`: "Is mold covered?"
+  - `claims/water-damage/index.html`: "Do I have to use the insurance company's contractor?"
+  - `claims/wildfire-total-loss/index.html`: "What does a public adjuster cost?" (Sheri to add her fee structure and confirm the wording against current California rules for claims after declared disasters.)
+  - `claims/wildfire-total-loss/index.html`: "How does a contents claim work after a total loss?"
+  - `claims/wildfire-total-loss/index.html`: "Can you help if my claim involves the California FAIR Plan?"
+  - `claims/wildfire-total-loss/index.html`: "Can I hire a public adjuster if my claim is already open?"
+  - `faq/index.html`: "How much do public adjusters charge in California?" (Sheri to add her fee structure here and confirm the wording against current California rules.)
+  - `faq/index.html`: "Do I pay anything upfront?"
+  - `faq/index.html`: "Can I cancel the contract if I change my mind?"
+  - `faq/index.html`: "Is it too late if my claim is already open?"
+  - `faq/index.html`: "What kinds of claims does SGE handle?" (Sheri to confirm whether she takes commercial claims.)
+  - `index.html`: "How much do public adjusters charge in California?" (Sheri to add her fee structure here and confirm the wording against current California rules.)
+  - `index.html`: "Is it too late if my claim is already open?"
