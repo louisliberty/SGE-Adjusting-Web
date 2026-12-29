@@ -48,7 +48,7 @@ People outside the area are told to look for a local public adjuster. Everyone e
 ## Compliance notes
 
 - Every page should show her name and license number. California Insurance Code §15032 asks for a name, address or license number, so the office address was left out of the footer. Emails need the license number too (§1725.5).
-- Client letters are excerpts. Every page that shows them has the line "Every claim is different. Past results don't guarantee an outcome." under them. Keep it there: the footer no longer repeats it.
+- Client letters are excerpts, always word for word from the original letters. Don't reword them or take anything out to match other site changes (William Grasska's mentions the FAIR Plan, and that stays). Mark skipped text with `…` or `[…]`. Every page that shows them has the line "Every claim is different. Past results don't guarantee an outcome." under them. Keep it there: the footer no longer repeats it.
 - Have Sheri or her attorney review the wording still marked `[Sheri to confirm]`.
 - These FAQ answers no longer carry a note on the page, but Sheri still needs to approve them before launch:
   - `claims/house-fire/index.html`: "Does insurance cover water damage from putting out the fire?"
