@@ -448,3 +448,8 @@ section[id],h2[id],#main{scroll-margin-top:96px}
 footer{padding-bottom:36px}
 @media(max-width:900px){.ftg{grid-template-columns:1fr 1fr;gap:30px 24px}.ftg .fl{grid-column:1/-1}}
 @media(max-width:700px){footer{padding-bottom:96px}}
+
+/* ===== About: why she started SGE ===== */
+.why{margin:0 0 12px;padding:4px 0 4px 22px;border-left:4px solid var(--olive)}
+.why p{font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.5;margin:0 0 10px;color:var(--ink)}
+.why cite{font-style:normal;font-weight:700;font-size:15px}

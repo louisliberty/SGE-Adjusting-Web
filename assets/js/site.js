@@ -4,17 +4,11 @@
    - formEndpoint: where intake submissions are sent as JSON (POST).
      Works with Formspree, Basin, Make/Zapier webhooks, or a WordPress
      form plugin's REST endpoint. Leave empty to run in prototype mode.
-   - bookingUrl: Sheri's online calendar (Calendly or similar). Strong-fit
-     leads see a "Pick a time" button right after they submit.
-   - minLossForPriority: the loss size (top of the chosen range) that counts
-     as a strong fit. Adjust once Sheri confirms how many claims she can take.
 */
 const SGE_CONFIG = {
   formEndpoint: '',
-  bookingUrl: '',
   phone: '(818) 317-6610',
-  serviceCounties: ['la', 'ventura'],
-  minLossForPriority: 100000
+  serviceCounties: ['la', 'ventura']
 };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -185,19 +179,8 @@ function preselectLoss(id) {
   });
   form.addEventListener('submit', e => { e.preventDefault(); next.click(); });
 
-  /* Lead scoring: decides what the visitor sees next and how the lead is tagged. */
-  function score(d) {
-    const fireLoss = ['wildfire', 'fire-smoke'].includes(d.loss_type);
-    const inArea = SGE_CONFIG.serviceCounties.includes(d.county);
-    const bigLoss = ['total', 'unlivable'].includes(d.damage) || Number(d.loss_size) >= SGE_CONFIG.minLossForPriority;
-    if (!inArea) return 'refer';
-    if (d.claim_status === 'settled') return 'review';
-    if (fireLoss && bigLoss) return 'fit';
-    if (d.damage === 'minor' && Number(d.loss_size) > 0 && Number(d.loss_size) < 25000) return 'small';
-    return 'review';
-  }
   const GATHER = {
-    'wildfire': ['Your policy declarations page (and any second policy, like a DIC policy with the FAIR Plan)', 'Your claim number(s) and the adjuster\'s contact details', 'Any letters or payments from your insurer so far', 'Photos or videos of your home before the fire, if you have them', 'Receipts for hotels, rentals and other added living costs since the fire'],
+    'wildfire': ['Your policy declarations page', 'Your claim number(s) and the adjuster\'s contact details', 'Any letters or payments from your insurer so far', 'Photos or videos of your home before the fire, if you have them', 'Receipts for hotels, rentals and other added living costs since the fire'],
     'fire-smoke': ['Your policy declarations page', 'Your claim number and the adjuster\'s contact details', 'Photos of the smoke, soot and fire damage, room by room', 'Any cleaning or repair estimates you have received', 'Receipts for added living costs if you\'ve had to move out'],
     'water': ['Your policy declarations page', 'Your claim number, if you have filed', 'Photos of the damage and the source (pipe, appliance, roof)', 'Any invoices from emergency water mitigation companies'],
     'theft': ['Your policy declarations page', 'The police report number', 'A list of what was taken, with receipts or photos where you have them'],
@@ -206,9 +189,9 @@ function preselectLoss(id) {
   async function submit() {
     const fd = new FormData(form);
     const d = Object.fromEntries(fd.entries());
-    const tier = score(d);
+    const inArea = SGE_CONFIG.serviceCounties.includes(d.county);
     const first = (d.name || '').trim().split(/\s+/)[0] || 'there';
-    const payload = { ...d, lead_tier: tier, submitted_at: new Date().toISOString(), page: location.pathname };
+    const payload = { ...d, in_service_area: inArea, submitted_at: new Date().toISOString(), page: location.pathname };
     next.disabled = true; next.textContent = 'Sending…';
     let sent = false;
     if (SGE_CONFIG.formEndpoint) {
@@ -219,21 +202,14 @@ function preselectLoss(id) {
       if (!sent) { next.disabled = false; next.textContent = 'Send to Sheri'; err.textContent = `Something went wrong sending your request. Please call ${SGE_CONFIG.phone}.`; return; }
     }
     const res = $('#iresult');
-    const copy = {
-      fit: { b: 'Strong fit', c: 'fit', h: `Thank you, ${first}. Sheri will call you personally.`, p: `From what you've shared, this is the kind of claim Sheri focuses on. She'll call you at ${d.phone} within [one business day] to talk it through.` },
-      review: { b: 'Under review', c: 'review', h: `Thank you, ${first}. Sheri will review your claim.`, p: `Sheri reviews every request herself. She'll get back to you at ${d.phone} within [two business days] about whether she can help.` },
-      small: { b: 'Thanks for reaching out', c: 'review', h: `Thank you, ${first}.`, p: 'For smaller claims, many homeowners can work directly with their insurer. Sheri will still look at what you sent and let you know if she can add value. The checklist below will help either way.' },
-      refer: { b: 'Outside our area', c: 'refer', h: `Thank you, ${first}.`, p: 'SGE Adjusting works with homeowners in Los Angeles and Ventura counties. For a property elsewhere, look for a licensed public adjuster near you and verify their license with your state\'s Department of Insurance.' }
-    }[tier];
+    const copy = inArea
+      ? { b: 'Request received', c: 'fit', h: `Thank you, ${first}. Sheri will call you personally.`, p: `Sheri reviews every request herself. She'll call you at ${d.phone} within 24 hours to talk it through.` }
+      : { b: 'Outside our area', c: 'refer', h: `Thank you, ${first}.`, p: 'SGE Adjusting works in Los Angeles and Ventura counties. For a property elsewhere, look for a licensed public adjuster near you and verify their license with your state\'s Department of Insurance.' };
     $('.badge', res).className = `badge ${copy.c}`; $('.badge', res).textContent = copy.b;
     $('h3', res).textContent = copy.h; $('.msg', res).textContent = copy.p;
     const g = $('.gather ul', res); g.innerHTML = '';
     (GATHER[d.loss_type] || GATHER.other).forEach(t => { const li = document.createElement('li'); li.textContent = t; g.appendChild(li); });
-    $('.gather', res).hidden = tier === 'refer';
-    const book = $('#ibook');
-    book.hidden = !(tier === 'fit');
-    book.href = SGE_CONFIG.bookingUrl || '#';
-    if (!SGE_CONFIG.bookingUrl) book.textContent = 'Pick a time for your free call [booking link to add]';
+    $('.gather', res).hidden = !inArea;
     $('.proto2', res).hidden = !!SGE_CONFIG.formEndpoint;
     form.hidden = true; $('.top', form.parentElement).hidden = true; $('.bar', form.parentElement).hidden = true;
     res.classList.add('on'); res.focus();
